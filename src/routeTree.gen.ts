@@ -10,13 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccountRouteImport } from './routes/account'
 import { Route as CardsRouteImport } from './routes/cards'
-import { Route as GoalsRouteImport } from './routes/goals'
+import { Route as LaterRouteImport } from './routes/later'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as RewardsRouteImport } from './routes/rewards'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AccountRoute = AccountRouteImport.update({
+  id: '/account',
+  path: '/account',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CardsRoute = CardsRouteImport.update({
@@ -24,9 +31,9 @@ const CardsRoute = CardsRouteImport.update({
   path: '/cards',
   getParentRoute: () => rootRouteImport,
 } as any)
-const GoalsRoute = GoalsRouteImport.update({
-  id: '/goals',
-  path: '/goals',
+const LaterRoute = LaterRouteImport.update({
+  id: '/later',
+  path: '/later',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PortfolioRoute = PortfolioRouteImport.update({
@@ -34,39 +41,59 @@ const PortfolioRoute = PortfolioRouteImport.update({
   path: '/portfolio',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RewardsRoute = RewardsRouteImport.update({
+  id: '/rewards',
+  path: '/rewards',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cards': typeof CardsRoute
-  '/goals': typeof GoalsRoute
+  '/later': typeof LaterRoute
   '/portfolio': typeof PortfolioRoute
+  '/rewards': typeof RewardsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cards': typeof CardsRoute
-  '/goals': typeof GoalsRoute
+  '/later': typeof LaterRoute
   '/portfolio': typeof PortfolioRoute
+  '/rewards': typeof RewardsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/account': typeof AccountRoute
   '/cards': typeof CardsRoute
-  '/goals': typeof GoalsRoute
+  '/later': typeof LaterRoute
   '/portfolio': typeof PortfolioRoute
+  '/rewards': typeof RewardsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/cards' | '/goals' | '/portfolio'
+  fullPaths: '/' | '/account' | '/cards' | '/later' | '/portfolio' | '/rewards'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/cards' | '/goals' | '/portfolio'
-  id: '__root__' | '/' | '/cards' | '/goals' | '/portfolio'
+  to: '/' | '/account' | '/cards' | '/later' | '/portfolio' | '/rewards'
+  id:
+    | '__root__'
+    | '/'
+    | '/account'
+    | '/cards'
+    | '/later'
+    | '/portfolio'
+    | '/rewards'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccountRoute: typeof AccountRoute
   CardsRoute: typeof CardsRoute
-  GoalsRoute: typeof GoalsRoute
+  LaterRoute: typeof LaterRoute
   PortfolioRoute: typeof PortfolioRoute
+  RewardsRoute: typeof RewardsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -78,6 +105,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/account': {
+      id: '/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AccountRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cards': {
       id: '/cards'
       path: '/cards'
@@ -85,11 +119,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CardsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/goals': {
-      id: '/goals'
-      path: '/goals'
-      fullPath: '/goals'
-      preLoaderRoute: typeof GoalsRouteImport
+    '/later': {
+      id: '/later'
+      path: '/later'
+      fullPath: '/later'
+      preLoaderRoute: typeof LaterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/portfolio': {
@@ -99,14 +133,23 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortfolioRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rewards': {
+      id: '/rewards'
+      path: '/rewards'
+      fullPath: '/rewards'
+      preLoaderRoute: typeof RewardsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccountRoute: AccountRoute,
   CardsRoute: CardsRoute,
-  GoalsRoute: GoalsRoute,
+  LaterRoute: LaterRoute,
   PortfolioRoute: PortfolioRoute,
+  RewardsRoute: RewardsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

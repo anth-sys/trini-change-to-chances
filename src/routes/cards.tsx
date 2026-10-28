@@ -7,9 +7,9 @@ import { cards as initial } from "@/lib/demo-data";
 export const Route = createFileRoute("/cards")({
   head: () => ({
     meta: [
-      { title: "Linked cards — Change Up TT" },
+      { title: "Linked cards — RoundUp TT" },
       { name: "description", content: "Link your Trinidad & Tobago debit and credit cards to start rounding up." },
-      { property: "og:title", content: "Linked cards — Change Up TT" },
+      { property: "og:title", content: "Linked cards — RoundUp TT" },
       { property: "og:description", content: "Link local bank cards for automatic round-ups." },
     ],
   }),
