@@ -21,7 +21,7 @@ const banks = ["Republic Bank", "First Citizens", "Scotiabank", "RBC Royal Bank"
 function Cards() {
   const [list, setList] = useState(initial);
   const [adding, setAdding] = useState(false);
-  const [bank, setBank] = useState(banks[0]);
+  const [bank, setBank] = useState<string>("Republic Bank");
   const [last4, setLast4] = useState("");
 
   return (
