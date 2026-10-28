@@ -1,5 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
+import { useDemo } from "@/lib/demo-state";
+import { Button } from "@/components/ui/button";
+import { Feedback } from "@/components/Feedback";
 import { ChevronRight, ShieldCheck } from "lucide-react";
 import { AppShell, Card, Disclaimer } from "@/components/AppShell";
 import { BALANCE_PROTECTION_TTD, plans, ttd } from "@/lib/demo-data";
@@ -7,6 +10,8 @@ import { BALANCE_PROTECTION_TTD, plans, ttd } from "@/lib/demo-data";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
       { title: "Account & plans — RoundUp TT" },
       { name: "description", content: "Bronze, Silver and Gold plans from TT$9 a month." },
       { property: "og:title", content: "Account & plans — RoundUp TT" },
@@ -17,31 +22,34 @@ export const Route = createFileRoute("/account")({
 });
 
 function Account() {
-  const [current, setCurrent] = useState("silver");
+  const { state, update } = useDemo();
+  const current = state.plan;
+  const [message, setMessage] = useState("");
 
   return (
     <AppShell title="Account">
-      <Link to="/cards" className="flex items-center justify-between rounded-2xl border bg-card p-4">
+      <Link to="/cards" className="flex items-center justify-between border-b py-4">
         <div>
           <p className="text-sm font-semibold">Linked cards</p>
-          <p className="text-xs text-muted-foreground">2 cards rounding up</p>
+          <p className="text-xs text-muted-foreground">{state.cards.filter(c => c.active).length} cards rounding up</p>
         </div>
         <ChevronRight className="h-5 w-5 text-muted-foreground" />
       </Link>
 
       <h2 className="text-lg font-semibold">Your plan</h2>
+      <Feedback message={message} />
       <div className="space-y-3">
         {plans.map((p) => (
-          <button key={p.id} onClick={() => setCurrent(p.id)}
-            className={`w-full rounded-2xl border p-4 text-left ${current === p.id ? "border-primary bg-accent" : "bg-card"}`}>
-            <div className="flex items-baseline justify-between">
-              <p className="font-display text-lg font-bold">{p.name}</p>
+          <Button variant="outline" aria-pressed={current === p.id} key={p.id} onClick={() => { update({ plan: p.id }); setMessage(`${p.name} selected for your demo account. No subscription charge.`); }}
+            className={`block h-auto w-full whitespace-normal rounded-lg border p-4 text-left ${current === p.id ? "border-primary bg-accent" : "bg-card"}`}>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <p className="font-display text-lg font-bold">{p.name}{current === p.id && <span className="ml-2 text-xs text-success">✓ Selected</span>}</p>
               <p className="text-sm"><b>TT${p.price}</b>/mo <span className="text-xs text-muted-foreground">(~US${p.usd})</span></p>
             </div>
             <ul className="mt-2 space-y-0.5 text-xs text-muted-foreground">
               {p.features.map((f) => <li key={f}>• {f}</li>)}
             </ul>
-          </button>
+          </Button>
         ))}
       </div>
 
